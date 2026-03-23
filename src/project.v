@@ -32,7 +32,7 @@ module tt_um_mzollin_glitch_detector (
   end
 
   // Trigger if FFs differ or test input is activated
-  assign glitch = (ff[0] ^ ff_dly) | ui_in[0];
+  assign glitch = (^ff) | ui_in[0];
 
   // Detector stays triggered until reset
   always @(posedge clk) begin
@@ -47,6 +47,6 @@ module tt_um_mzollin_glitch_detector (
   assign uio_out = 0;
   assign uio_oe  = 0;
 
-  wire _unused = &{ena, uio_in[7:1], ui_in[7:1], 1'b0};
+  wire _unused = &{ena, uio_in[7:0], ui_in[7:1], 1'b0};
 
 endmodule
